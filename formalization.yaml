@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Fixation transfer for regular clique networks"
+  description: >-
+    We realize two connected undirected group multigraphs as simple individual
+    graphs with identical degree, by exchanging edges between equal-size
+    cliques. In the equal-fitness Moran process with type-specific dispersal,
+    we bound individual fixation probabilities by a multiaffine extension of
+    an edge-rate group jump chain. A separate singleton estimate implies
+    convergence of population-size-normalized uniform fixation to the sum of
+    the group singleton probabilities. Two four-vertex stars with different
+    centers give the limiting multiplier 29/28 in both invasion directions.
+  authors: [Bo Cowgill]
+  license: Apache-2.0
+  responsible_maintainers: [Bo Cowgill]
+classification:
+  arxiv: [q-bio.PE, math.PR]
+  msc2020: ["92D15", "60J10", "05C81"]
+sources:
+  - title: "Fixation transfer for regular clique networks"
+    type: original-proof
+    relationship: other
+    note: "The quantitative transfer proof was developed for this project. Priority across the literature is unknown."
+  - title: "Evolutionary dynamics of mutants that modify population structure"
+    id: "https://doi.org/10.1098/rsif.2023.0355"
+    authors: [Josef Tkadlec, Kamran Kaveh, Krishnendu Chatterjee, Martin A. Nowak]
+    type: paper
+    location: "Journal of the Royal Society Interface 20 (2023), 20230355, Sections 3.5 and 4"
+    relationship: background
+    note: "Uses the type-specific graph model and poses the mutual advantage question."
+    author_endorsement: not-contacted
+  - title: "Toward a Universal Model for Spatially Structured Populations"
+    id: "https://doi.org/10.1103/PhysRevLett.127.218102"
+    authors: [Loïc Marrec, Irene Lamberti, Anne-Florence Bitbol]
+    type: paper
+    location: "Physical Review Letters 127 (2021), 218102, equation (1) and supplement"
+    relationship: background
+    note: "Derives a deme-level fixation model under rare migration with separate migration events."
+    author_endorsement: not-contacted
+  - title: "Evolutionary games in deme structured, finite populations"
+    id: "https://doi.org/10.1016/j.jtbi.2011.06.010"
+    authors: [Christoph Hauert, Lorens A. Imhof]
+    type: paper
+    location: "Journal of Theoretical Biology 299 (2012), 106–112, Section 2"
+    relationship: background
+    note: "Uses a reduced homogeneous-deme chain in a stationary rare-transition limit."
+    author_endorsement: not-contacted
+  - title: "An extension of the Moran process using type-specific connection graphs"
+    id: "https://arxiv.org/abs/1710.07365"
+    authors: [Themistoklis Melissourgos, Sotiris Nikoletseas, Christoforos Raptopoulos, Paul Spirakis]
+    type: paper
+    relationship: background
+    note: "Introduces type-specific connection graphs in the Moran process."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/bocowgill/neutral-dispersal/tree/d08c04ef62dca08ce117be7f9d53752b491e09b1"
+    relationship: builds-on
+    note: "Shared Moran definitions and an earlier finite mutual-invasion theorem for four cliques."
+status:
+  scope: >-
+    Five selected declarations cover the finite graph construction and error
+    estimates, convergence of normalized uniform singleton fixation, the
+    transfer of eventual mutual advantage, the exact four-group singleton
+    values, and the limit 29/28 with both assignments of types to graphs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: "Lean 4, Mathlib, exact rational checks in Lean, and Comparator."
+  notes: >-
+    Bo Cowgill directed the investigation. OpenAI Codex developed the proof,
+    formalized it and compared the result with the rare-migration literature.
+fidelity:
+  divergences: >-
+    The individual model has fixed equal fitness, connected simple undirected
+    graphs and birth–death updating with a uniform choice of parent and a
+    uniform choice among neighbors. The group graphs have finite symmetric
+    integer edge multiplicities. The result concerns fixation in the given
+    degree-preserving construction with fixed group graphs as clique size
+    grows. The expected number of changes is defined for the group chain.
+review:
+  status: self-assessed
+  notes: "Draft metadata for a Lean-verified, AI-assisted proof package."
+alignment:
+  statements:
+    - source: "Quantitative clique-transfer theorem"
+      lean: CliqueTransfer.transfer_bound
+      module: Solution
+      status: proved
+    - source: "Population-size-normalized fixation limit"
+      lean: CliqueTransfer.transfer_limit
+      module: Solution
+      status: proved
+    - source: "Transfer of strict mutual invasion advantage"
+      lean: CliqueTransfer.eventual_mutual_advantage
+      module: Solution
+      status: proved
+    - source: "Four-group star jump-chain singleton probabilities"
+      lean: CliqueTransfer.four_group_singletons
+      module: Solution
+      status: proved
+    - source: "Four-clique limiting fixation multiplier in both directions"
+      lean: CliqueTransfer.four_clique_limit
+      module: Solution
+      status: proved
